@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -260,18 +261,29 @@ type variantFile struct {
 		Author string `toml:"author"`
 	} `toml:"schema"`
 	Engine struct {
-		Type  string `toml:"type"`
+		Type      string `toml:"type"`
+		Codetable struct {
+			BaseSort string `toml:"base_sort"`
+		} `toml:"codetable"`
 		Mixed struct {
 			PrimarySchema   string `toml:"primary_schema"`
 			SecondarySchema string `toml:"secondary_schema"`
 		} `toml:"mixed"`
 	} `toml:"engine"`
-	Dictionaries []variantDict `toml:"dictionaries"`
+	Dictionaries []variantDict  `toml:"dictionaries"`
+	Encoder      *variantEncode `toml:"encoder"`
 }
 
 type variantDict struct {
-	Path string `toml:"path"`
-	Type string `toml:"type"`
+	Path    string `toml:"path"`
+	Type    string `toml:"type"`
+	Default bool   `toml:"default"`
+}
+
+type variantEncode struct {
+	Rules []struct {
+		Formula string `toml:"formula"`
+	} `toml:"rules"`
 }
 
 func validateVariantFile(schemaDir string, variant Variant) error {
@@ -304,6 +316,14 @@ func validateVariantFile(schemaDir string, variant Variant) error {
 		return fmt.Errorf("%s 缺少 dictionaries", variant.SchemaFile)
 	}
 
+	// 已声明的词典路径集合（schemaDir 相对、slash 形式），供 import_tables 覆盖校验比对。
+	declared := make(map[string]bool, len(vf.Dictionaries))
+	for _, dict := range vf.Dictionaries {
+		if dict.Path != "" {
+			declared[filepath.ToSlash(filepath.Clean(dict.Path))] = true
+		}
+	}
+
 	for i, dict := range vf.Dictionaries {
 		if dict.Path == "" {
 			return fmt.Errorf("%s 的 dictionaries[%d].path 不能为空", variant.SchemaFile, i)
@@ -317,17 +337,74 @@ func validateVariantFile(schemaDir string, variant Variant) error {
 			return fmt.Errorf("%s 引用的词典不存在: %s", variant.SchemaFile, dict.Path)
 		}
 
-		if dict.Type == "rime_codetable" || dict.Type == "rime_pinyin" {
-			if err := validateRimeImports(dictPath); err != nil {
+		// base_sort="weight"（含缺省）但主词库正文根本没有权重列 ⇒ 全库等权，排序静默退化成
+		// 文件出现序。结果碰巧与 natural 相同，因而极难发现；写 natural 才是对实际数据的声明。
+		if dict.Default && isWeightSort(vf.Engine.Codetable.BaseSort) && !hasWeightColumn(dictPath) {
+			warn("%s 的 base_sort=\"weight\"，但主词库 %s 正文没有权重列（全库权重为 0），"+
+				"排序实际退化为文件出现序。建议改用 base_sort = \"natural\" 以匹配真实数据",
+				variant.SchemaFile, dict.Path)
+		}
+
+		switch dict.Type {
+		case "rime_codetable":
+			// 主程序对 rime_codetable **不解析** import_tables（那是 rime_pinyin 专属，
+			// 见主仓 manager.rs::load_rime_pinyin_dict）。只校验子表文件存在会放过真正的
+			// 缺陷：子表存在但从未被加载。故要求每个子表另有 [[dictionaries]] 声明。
+			if err := validateCodetableImports(dictPath, dict.Path, declared); err != nil {
+				return fmt.Errorf("%s: %w", variant.SchemaFile, err)
+			}
+		case "rime_pinyin":
+			if err := validatePinyinImports(dictPath); err != nil {
 				return fmt.Errorf("%s 校验 import_tables 失败: %w", dict.Path, err)
 			}
 		}
 	}
 
+	// 码表方案缺 [encoder] ⇒ 主程序造词规则为空，该方案无法造词/加词。不阻断构建
+	// （确有方案不需要造词），但必须可见——此前 wubi06 整段漏配无人察觉。
+	if vf.Engine.Type == "codetable" && (vf.Encoder == nil || len(vf.Encoder.Rules) == 0) {
+		warn("%s 没有 [encoder] 造词规则，该方案将无法造词/加词", variant.SchemaFile)
+	}
+
 	return nil
 }
 
-func validateRimeImports(dictPath string) error {
+// validateCodetableImports 要求码表词库 import_tables 引用的每个子表都另有 [[dictionaries]]
+// 声明——否则该子表在主程序里一条都不会被加载。
+func validateCodetableImports(dictPath, dictRel string, declared map[string]bool) error {
+	imports, err := parseRimeImportTables(dictPath)
+	if err != nil {
+		return err
+	}
+	if len(imports) == 0 {
+		return nil
+	}
+
+	baseRel := filepath.ToSlash(filepath.Dir(filepath.Clean(dictRel)))
+	for _, name := range imports {
+		subRel := filepath.ToSlash(filepath.Join(baseRel, name+".dict.yaml"))
+		if declared[subRel] {
+			continue
+		}
+		if _, err := os.Stat(filepath.Join(filepath.Dir(dictPath), name+".dict.yaml")); err != nil {
+			return fmt.Errorf("%s 的 import_tables 引用了不存在的 %s.dict.yaml", dictRel, name)
+		}
+		return fmt.Errorf(
+			"%s 的 import_tables 声明了 %s，但主程序对 rime_codetable 不解析该键，"+
+				"该子表不会被加载。请在方案 TOML 中补一条：\n"+
+				"    [[dictionaries]]\n"+
+				"    id = \"...\"\n"+
+				"    path = \"%s\"\n"+
+				"    type = \"rime_codetable\"\n"+
+				"    default_enabled = true",
+			dictRel, name, subRel)
+	}
+
+	return nil
+}
+
+// validatePinyinImports 校验拼音词库的 import_tables 子表存在（该类型主程序会真正展开合并）。
+func validatePinyinImports(dictPath string) error {
 	imports, err := parseRimeImportTables(dictPath)
 	if err != nil {
 		return err
@@ -371,6 +448,45 @@ func parseRimeImportTables(path string) ([]string, error) {
 	}
 
 	return header.ImportTables, nil
+}
+
+// isWeightSort 判断 base_sort 是否落在权重档（空串是缺省值，主程序同样回退 weight）。
+func isWeightSort(baseSort string) bool {
+	return baseSort == "" || strings.EqualFold(baseSort, "weight")
+}
+
+// hasWeightColumn 采样词典正文，判断是否存在数字权重列（第 3 列）。
+// 只看开头若干条：整库无权重是文件级属性，采样足以判定，无需读完上百万行。
+func hasWeightColumn(dictPath string) bool {
+	f, err := os.Open(dictPath)
+	if err != nil {
+		return true // 读不出来就不误报，词典存在性另有校验
+	}
+	defer f.Close()
+
+	scanner := bufio.NewScanner(f)
+	scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
+	inBody, sampled := false, 0
+	for scanner.Scan() && sampled < 300 {
+		line := strings.TrimRight(scanner.Text(), "\r\n")
+		if !inBody {
+			if strings.TrimSpace(line) == "..." {
+				inBody = true
+			}
+			continue
+		}
+		if strings.TrimSpace(line) == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		sampled++
+		parts := strings.Split(line, "\t")
+		if len(parts) >= 3 {
+			if _, err := strconv.Atoi(strings.TrimSpace(parts[2])); err == nil {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func isValidCategory(category string) bool {
@@ -484,6 +600,11 @@ func fileSHA256(path string) (string, int64, error) {
 		return "", 0, err
 	}
 	return fmt.Sprintf("%x", h.Sum(nil)), size, nil
+}
+
+// warn 报告不阻断构建、但作者需要知道的配置问题。
+func warn(format string, args ...any) {
+	fmt.Fprintf(os.Stderr, "警告: "+format+"\n", args...)
 }
 
 func fatal(format string, args ...any) {
