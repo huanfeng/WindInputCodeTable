@@ -2,7 +2,7 @@
 id = "tiger"
 name = "虎字"
 icon_label = "字"
-version = "1.0"
+version = "1.0.0"
 author = "群友"
 description = "虎字秃版输入方案"
 
@@ -14,17 +14,47 @@ type = "codetable"
 max_code_length = 4
 base_sort = "weight"
 
+# 每个 .dict.yaml 都必须在此单独声明。主程序对 rime_codetable **不解析** dict.yaml 头部的
+# import_tables（那是 rime_pinyin 专属），此前只声明主表导致 tiger.custom / tiger.extended
+# 整库未加载。下列三条与 tiger.dict.yaml 的 import_tables 声明保持一致。
 [[dictionaries]]
 id = "tiger_main"
+label = "虎字主词库"
+description = "虎字基础码表，含单字与词组"
 path = "tiger/tiger.dict.yaml"
 type = "rime_codetable"
 default = true
+base_order = 0
 
+# 权重分布的事实记录（主程序当前未接线，仅供设计者查阅）。取自本库正文实测：
+# 113246 条中 96938 条（86%）权重为 0，靠 natural_order 排；下列区间描述其余 16308 条
+# 非零条目，跨 7 个数量级（p90=18506），故 mode 记 log。
 [dictionaries.weight_spec]
-median = 10
-max = 890
-min = 5
-mode = "linear"
+min = 1
+median = 397
+max = 10359470
+mode = "log"
+
+[[dictionaries]]
+id = "tiger_extended"
+label = "快符表"
+description = "分号引导的一键上屏标点，如 ;q → ：“"
+# 正文只有「文字<Tab>编码」两列，无权重列；编码以 ; 引导。
+path = "tiger/tiger.extended.dict.yaml"
+type = "rime_codetable"
+default_enabled = true
+base_order = 1
+
+[[dictionaries]]
+id = "tiger_custom"
+label = "自定义词库"
+description = "供用户手工增补词条的空模板"
+path = "tiger/tiger.custom.dict.yaml"
+type = "rime_codetable"
+default_enabled = true
+base_order = 2
+# 本库无 weight 列 ⇒ 条目权重恒 0，在 base_sort="weight" 下排在主表之后。
+# 要让自加词优先，请在词条第 3 列（tab 分隔）写权重。
 
 [encoder]
 max_word_length = 10

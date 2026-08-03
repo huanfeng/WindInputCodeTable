@@ -2,7 +2,7 @@
 id = "zm"
 name = "朕码"
 icon_label = "朕"
-version = "1.0"
+version = "1.0.0"
 author = "群友"
 description = "朕码输入方案"
 
@@ -12,7 +12,10 @@ type = "codetable"
 # 仅引擎固定参数；行为/调频/造词/临时拼音等用户可配项走全局 [schema.codetable] 与 [input.temp_pinyin]。
 [engine.codetable]
 max_code_length = 4
-base_sort = "weight"
+# base_sort="natural"：本方案词库正文只有「文字<Tab>编码」两列，无权重列 ⇒ 全库权重恒 0，
+# 与词典头部 `sort: original` 的本意一致，按文件出现序排列。此处写 "weight" 会得到相同结果
+# （等权自动回退出现序），但那是巧合而非声明——将来给词库补了权重列，排序语义会静默改变。
+base_sort = "natural"
 
 [[dictionaries]]
 id = "zm_main"

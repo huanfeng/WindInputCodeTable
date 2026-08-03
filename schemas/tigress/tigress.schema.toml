@@ -2,7 +2,7 @@
 id = "tigress"
 name = "虎词"
 icon_label = "词"
-version = "1.0"
+version = "1.0.0"
 author = "群友"
 description = "虎词秃版输入方案"
 
@@ -14,17 +14,80 @@ type = "codetable"
 max_code_length = 4
 base_sort = "weight"
 
+# 每个 .dict.yaml 都必须在此单独声明。主程序对 rime_codetable **不解析** dict.yaml 头部的
+# import_tables（那是 rime_pinyin 专属），此前只声明主表导致本方案的核心词库 tigress_ci
+# （13 万条词组）整库未加载——「虎词」实际退化成了单字表。
+# 启用状态与 tigress.dict.yaml 的 import_tables 一致：extended 在那里是被注释掉的。
 [[dictionaries]]
 id = "tigress_main"
+label = "虎词主词库"
+description = "虎词基础码表，含单字与词组"
 path = "tigress/tigress.dict.yaml"
 type = "rime_codetable"
 default = true
+base_order = 0
 
+# 权重分布的事实记录（主程序当前未接线，仅供设计者查阅）。取自本库正文实测：
+# 113246 条中 96938 条（86%）权重为 0，靠 natural_order 排；下列区间描述其余 16308 条
+# 非零条目，跨 7 个数量级（p90=15321），故 mode 记 log。
 [dictionaries.weight_spec]
-median = 10
-max = 890
-min = 5
+min = 1
+median = 397
+max = 10359470
+mode = "log"
+
+[[dictionaries]]
+id = "tigress_ci"
+label = "词组库"
+description = "虎词核心词组库"
+path = "tigress/tigress_ci.dict.yaml"
+type = "rime_codetable"
+default_enabled = true
+base_order = 1
+
+# 实测：130362 条全部带权重，无零权重条目，跨 4 个数量级（p90=891）。
+[dictionaries.weight_spec]
+min = 10
+median = 243
+max = 116006
+mode = "log"
+
+[[dictionaries]]
+id = "tigress_simp_ci"
+label = "简词库"
+description = "单键/短码简词，如 a→那个"
+path = "tigress/tigress_simp_ci.dict.yaml"
+type = "rime_codetable"
+default_enabled = true
+base_order = 2
+
+# 实测：3130 条全部带权重，分布集中（p90=276），故 mode 记 linear。
+[dictionaries.weight_spec]
+min = 81
+median = 114
+max = 5000
 mode = "linear"
+
+[[dictionaries]]
+id = "tigress_custom"
+label = "自定义词库"
+description = "供用户手工增补词条的空模板"
+path = "tigress/tigress.custom.dict.yaml"
+type = "rime_codetable"
+default_enabled = true
+base_order = 3
+# 本库无 weight 列 ⇒ 条目权重恒 0，在 base_sort="weight" 下排在其它库之后。
+# 要让自加词优先，请在词条第 3 列（tab 分隔）写权重。
+
+[[dictionaries]]
+id = "tigress_extended"
+label = "快符表"
+description = "分号引导的一键上屏标点，如 ;q → ：“（默认关闭，与 import_tables 中被注释的状态一致）"
+# 正文只有「文字<Tab>编码」两列，无权重列；编码以 ; 引导。
+path = "tigress/tigress.extended.dict.yaml"
+type = "rime_codetable"
+default_enabled = false
+base_order = 4
 
 [encoder]
 max_word_length = 10

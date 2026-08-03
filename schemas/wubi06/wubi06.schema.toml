@@ -2,7 +2,7 @@
 id = "wubi06"
 name = "五笔06"
 icon_label = "五"
-version = "1.0"
+version = "1.0.0"
 author = "群友"
 description = "五笔06版输入方案"
 
@@ -16,6 +16,37 @@ base_sort = "weight"
 
 [[dictionaries]]
 id = "wubi06_main"
+label = "五笔06主词库"
+description = "新世纪五笔06基础码表，含单字与词组"
 path = "wubi06/wubi06_cidian.dict.yaml"
 type = "rime_codetable"
 default = true
+base_order = 0
+
+# 实测：109726 条全部带权重，但只有 23 个不同取值（p50=10、p90=20），是粗粒度常用度分档
+# 而非连续词频，分布集中故 mode 记 linear。
+# 保留 base_sort="weight"（而非照词典头部的 `sort: original` 配 natural）：这套分档能让
+# 常用字在同码内浮到前面，弃之可惜；同档内权重相等会自动回退文件出现序，与 original 一致。
+[dictionaries.weight_spec]
+min = 10
+median = 10
+max = 230
+mode = "linear"
+
+# 造词取码规则。此前整段缺失 ⇒ EncoderSpec 取默认值（规则为空），该方案无法造词/加词。
+# 规则取自 wubi06_cidian.dict.yaml 头部的 encoder 段——主程序不读 dict.yaml 里的 encoder，
+# 只认本文件的 [encoder]。
+[encoder]
+max_word_length = 10
+
+[[encoder.rules]]
+length_equal = 2
+formula = "AaAbBaBb"
+
+[[encoder.rules]]
+length_equal = 3
+formula = "AaBaCaCb"
+
+[[encoder.rules]]
+length_in_range = [4, 10]
+formula = "AaBaCaZa"

@@ -1,8 +1,8 @@
 [schema]
 id = "fysxm_pinyin"
 name = "飞鹰声形码拼音"
-icon_label = "飞"
-version = "1.0"
+icon_label = "中"
+version = "1.0.0"
 author = "群友"
 description = "飞鹰声形码+拼音混合输入方案，飞鹰声形码优先，拼音补充"
 

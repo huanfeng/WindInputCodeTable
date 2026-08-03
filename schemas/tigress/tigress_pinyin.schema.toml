@@ -2,7 +2,7 @@
 id = "tigress_pinyin"
 name = "虎词拼音"
 icon_label = "中"
-version = "1.0"
+version = "1.0.0"
 author = "群友"
 description = "虎词+拼音混合输入方案，虎词优先，拼音补充"
 
