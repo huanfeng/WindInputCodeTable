@@ -13,4 +13,3 @@ type = "mixed"
 [engine.mixed]
 primary_schema = "fysxm"
 secondary_schema = "pinyin"
-codetable_weight_boost = 10000000
