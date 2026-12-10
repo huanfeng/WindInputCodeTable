@@ -1,6 +1,6 @@
 id: wubi98
 name: "五笔98"
-version: "1.0.0"
+version: "1.0.1"
 author: "群友"
 source: "群友"
 description: "五笔98输入方案，支持纯码表和拼音混合两种模式"

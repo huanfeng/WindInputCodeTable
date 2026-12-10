@@ -3607,6 +3607,7 @@ encoder:
 菝	ard
 区码	ardc
 殴辱	ardf
+䔌	ardf
 莃	ardh
 䔤	ardj
 落拓不羁	ardl
@@ -3686,7 +3687,6 @@ encoder:
 䒝	arru
 颐指气使	arrw
 蔱	arsc
-䔌	arsg
 䓭	arsj
 东拉西扯	arsr
 艾格	arst
@@ -7245,6 +7245,7 @@ encoder:
 櫱	btts
 隆冬	bttu
 辥	bttu
+㔎	bttv
 降入	btty
 卫生间	btuj
 卫生部	btuk
@@ -7554,7 +7555,6 @@ encoder:
 险情	bwng
 子公司	bwng
 附属	bwnt
-㔎	bwnv
 除以	bwny
 附魔	bwos
 附庸	bwov
@@ -7894,7 +7894,6 @@ encoder:
 毲	ccce
 毿	ccce
 犙	ccce
-㲲	ccce
 垒	cccf
 亝	cccf
 叠	cccg
@@ -7910,7 +7909,6 @@ encoder:
 桑巴	cccn
 叅	cccn
 鵽	ccco
-䴑	ccco
 逫	cccp
 遪	cccp
 㓄	cccq
@@ -9172,7 +9170,6 @@ encoder:
 台本	cksg
 台甫	cksg
 怠速	cksk
-䢄	ckss
 枲	cksu
 台柱	cksy
 台长	ckta
@@ -9185,6 +9182,7 @@ encoder:
 台前	ckue
 辝	ckuh
 台资	ckuq
+䢄	ckus
 台北	ckux
 台妹	ckvf
 台企	ckwh
@@ -19278,6 +19276,7 @@ encoder:
 裁军	fapl
 载客	fapt
 截然	faqd
+㦲	faqe
 埃菲尔铁塔	faqf
 零花钱	faqg
 域外	faqh
@@ -19288,7 +19287,6 @@ encoder:
 䳣	faqo
 朝花夕拾	faqr
 老花镜	faqu
-㦲	faqv
 截留	faqy
 㢤	faqy
 坑蒙拐骗	farc
@@ -19738,6 +19736,7 @@ encoder:
 喜马拉雅	fcra
 走马看花	fcra
 魂	fcrc
+䰟	fcrc
 动摇	fcre
 支援	fcre
 支持	fcrf
@@ -19768,7 +19767,6 @@ encoder:
 劫机	fcsw
 支柱	fcsy
 埃	fct
-䰟	fctc
 埃	fctd
 动乱	fctd
 运筹	fctd
@@ -23443,7 +23441,6 @@ encoder:
 怷	fqyn
 无迹	fqyo
 远离	fqyr
-㫄	fqyr
 朝鲜族	fqyt
 无良	fqyv
 无论	fqyw
@@ -25375,7 +25372,6 @@ encoder:
 与子偕老	gbwf
 击倒	gbwg
 击剑	gbwg
-㐪	gbwi
 击伤	gbwt
 五子登科	gbwt
 求职信	gbwy
@@ -27714,11 +27710,9 @@ encoder:
 融雪	gkfv
 顿口无言	gkfy
 带到	gkgc
-丗	gkgd
 㻍	gkgd
 带球	gkgg
 珵	gkgg
-帯	gkgh
 事理	gkgj
 副理	gkgj
 逗逼	gkgk
@@ -28198,6 +28192,7 @@ encoder:
 瑞星	gmjt
 丽影	gmjy
 瑞景	gmjy
+丗	gmk
 㺾	gmkg
 两路	gmkh
 责骂	gmkk
@@ -28246,6 +28241,7 @@ encoder:
 两广	gmoy
 规定	gmpg
 两家	gmpg
+帯	gmph
 再审	gmpj
 两军	gmpl
 遭灾	gmpo
@@ -30363,7 +30359,6 @@ encoder:
 玣	gyhy
 琼	gyi
 玉	gyi
-乁	gyi
 玊	gyi
 玉溪	gyie
 一言堂	gyip
@@ -30740,7 +30735,6 @@ encoder:
 非标	hdsf
 悲酸	hdsg
 悲歌	hdsk
-㮂	hdsu
 非要	hdsv
 此而可忍，孰不可忍	hdsv
 非处	hdth
@@ -30769,7 +30763,6 @@ encoder:
 非凡	hdwy
 止不住	hdwy
 非经	hdxc
-䋰	hdxi
 非比	hdxx
 眬	hdxy
 悲哀	hdye
@@ -32451,7 +32444,9 @@ encoder:
 虎狼	hwqt
 䖘	hwqy
 步人后尘	hwri
+㮂	hws
 虎林	hwss
+㮂	hwsu
 齿根	hwsv
 此伏彼起	hwtf
 具备	hwtl
@@ -32476,7 +32471,9 @@ encoder:
 虪	hwwo
 具体	hwws
 䖋	hwwy
+䋰	hwx
 具结	hwxf
+䋰	hwxi
 虎纹	hwxy
 瞧	hwy
 㱓	hwyc
@@ -33445,6 +33442,7 @@ encoder:
 尖角	idqe
 沽名	idqk
 当面锣	idql
+㳳	idqn
 波斯猫	idqt
 汇丰银行	idqt
 尖锐	idqu
@@ -33831,7 +33829,6 @@ encoder:
 消耗品	ifkk
 㵙	ifkk
 法嗣	ifkm
-㳳	ifkq
 法国	iflg
 㵢	iflg
 法甲	iflh
@@ -35584,8 +35581,8 @@ encoder:
 㴄	ilwm
 溭	ilwt
 法国人	ilww
+潀	ilww
 泅	ilwy
-潀	ilwy
 漯	ilx
 漯	ilxi
 深思熟虑	ilyh
@@ -40086,10 +40083,11 @@ encoder:
 早霜	jhfs
 冒雪	jhfv
 是非颠倒	jhfw
+蝆	jhg
 早到	jhgc
 早于	jhgf
-蝆	jhgf
 䖹	jhgf
+蝆	jhgg
 冒死	jhgq
 早班	jhgy
 刂	jhh
@@ -41871,6 +41869,7 @@ encoder:
 照料	jvou
 归家	jvpg
 㫶	jvph
+帰	jvph
 归宁	jvps
 照实	jvpu
 归案	jvpv
@@ -43085,8 +43084,10 @@ encoder:
 㗺	kgdd
 逞威	kgdg
 口惠而实不至	kgdg
+㖔	kgdk
 另一面	kgdl
 吓成	kgdn
+㖭	kgdn
 吴	kgdu
 顺理成章	kgdu
 啄	kge
@@ -45425,8 +45426,6 @@ encoder:
 咶	ktdg
 㖓	ktdh
 嘺	ktdk
-㖔	ktdk
-㖭	ktdn
 哭笑不得	ktdt
 遗笑大方	ktdy
 㕭	ktdy
@@ -47800,6 +47799,7 @@ encoder:
 礨	llld
 氎	llle
 㔣	llle
+㲲	llle
 田园	lllf
 壘	lllf
 壨	lllf
@@ -47813,6 +47813,7 @@ encoder:
 轠	llll
 鸓	lllo
 䴎	lllo
+䴑	lllo
 櫐	llls
 畸轻畸重	lllt
 逻辑思维	lllx
@@ -48894,7 +48895,6 @@ encoder:
 累年	lxtg
 累得	lxtj
 累积	lxtk
-辔头	lxud
 累着	lxuh
 累次	lxuq
 累倒	lxwg
@@ -48904,7 +48904,6 @@ encoder:
 羅	lxwy
 毗	lxx
 毘	lxxb
-辔	lxxk
 团组织	lxxk
 毗	lxxn
 软绵绵	lxxr
@@ -49130,9 +49129,9 @@ encoder:
 邮包	mbqn
 㞧	mbr
 邮报	mbrb
+㠕	mbrc
 邮票	mbsf
 屷	mbt
-㠕	mbtc
 邮务	mbte
 嶐	mbtg
 邮筒	mbtm
@@ -52450,7 +52449,6 @@ encoder:
 导刊	nffj
 迅雷	nffl
 怯场	nffn
-㞑	nffn
 惊魂未定	nffp
 憢	nffq
 悄无声息	nfft
@@ -53193,6 +53191,7 @@ encoder:
 恍惚	ninq
 尿性	nint
 恨没恨	ninv
+㞑	ninv
 尿糖	nioo
 尿床	nios
 尿炕	nioy
@@ -53751,6 +53750,8 @@ encoder:
 乛	nnll
 ⺄	nnll
 𠃌	nnll
+乀	nnll
+乁	nnll
 发愤图强	nnlx
 快邮	nnmb
 尸骨	nnme
@@ -55174,7 +55175,6 @@ encoder:
 情绪化	nxwx
 屁	nxx
 悂	nxxf
-蠿	nxxj
 屁	nxxv
 惯纵	nxxw
 以飨读者	nxyf
@@ -55288,7 +55288,6 @@ encoder:
 心眼	nyhv
 眉高眼低	nyhw
 以此	nyhx
-忄	nyhy
 忭	nyhy
 尺	nyi
 乄	nyi
@@ -55514,6 +55513,7 @@ encoder:
 以为	nyye
 心计	nyyf
 心语	nyyg
+忄	nyyh
 迟误	nyyk
 心高	nyym
 心扉	nyyn
@@ -56237,7 +56237,6 @@ encoder:
 火烈鸟	ogqg
 精钢	ogqm
 精馏	ogqn
-煭	ogqo
 精金	ogqq
 廒	ogqt
 精铁	ogqt
@@ -61728,7 +61727,6 @@ encoder:
 容留	pwqy
 窳	pwr
 窜扰	pwrd
-䆢	pwrd
 察看	pwrh
 空挡	pwri
 窃据	pwrn
@@ -61741,6 +61739,7 @@ encoder:
 穿插	pwrt
 竅	pwrt
 空投	pwrw
+䆢	pwrw
 窳	pwry
 窊	pwry
 窗框	pwsa
@@ -68423,7 +68422,6 @@ encoder:
 摻	rcce
 反对	rccf
 反驳	rccg
-㩹	rccg
 反观	rccm
 撡	rccn
 搡	rccs
@@ -69542,6 +69540,7 @@ encoder:
 扌	rghg
 皇上	rghh
 抹上	rghh
+㩅	rghl
 摫	rghq
 看一眼	rghv
 后汉	rgic
@@ -69561,7 +69560,6 @@ encoder:
 摶	rgjf
 搬弄是非	rgjh
 后日	rgjj
-㩅	rgjl
 皩	rgjq
 挭	rgjr
 后果	rgjs
@@ -70562,6 +70560,7 @@ encoder:
 押题	rljg
 攌	rlle
 押车	rllg
+㩹	rllg
 押回	rllk
 攂	rlll
 摆轮	rllw
@@ -71414,6 +71413,7 @@ encoder:
 䰡	rqcg
 䰠	rqch
 䰯	rqch
+䰨	rqch
 鬼	rqci
 魒	rqci
 魀	rqcj
@@ -71426,6 +71426,7 @@ encoder:
 鬼物	rqcq
 䰫	rqcq
 鬿	rqcr
+䰣	rqcr
 䰢	rqcs
 魉	rqcw
 魌	rqcw
@@ -75331,7 +75332,6 @@ encoder:
 飘忽	sfqr
 棱镜	sfqu
 歅	sfqw
-㮄	sfqy
 飘摇	sfre
 材质	sfrf
 票据	sfrn
@@ -78876,6 +78876,7 @@ encoder:
 橠	syqe
 核销	syqi
 柿饼	syqn
+㮄	syqy
 旉	syr
 樆	syrc
 术后	syrg
@@ -79887,6 +79888,7 @@ encoder:
 矮	tdtv
 敌	tdty
 短篇	tdty
+㣣	tdty
 矢	tdu
 乱闯	tduc
 舌头	tdud
@@ -79944,7 +79946,6 @@ encoder:
 矮人	tdww
 乱伦	tdww
 筴	tdww
-㣣	tdww
 私有化	tdwx
 雉	tdwy
 短信	tdwy
@@ -80217,7 +80218,7 @@ encoder:
 德阳	tfbj
 罈	tfbj
 㓡	tfbj
-缶	tfbk
+缶	tfbj
 缿	tfbk
 䍄	tfbk
 䍌	tfbk
@@ -82083,8 +82084,8 @@ encoder:
 处分	thwv
 自从	thww
 牌价	thww
+臮	thww
 自信	thwy
-臮	thwy
 处级	thxb
 延缓	thxe
 自幼	thxe
@@ -82951,12 +82952,10 @@ encoder:
 血色	tlqc
 䘓	tlqe
 血印	tlqg
-䰨	tlqh
 囱	tlqi
 血象	tlqk
 悤	tlqn
 处罚金	tlqq
-䰣	tlqr
 箩	tlqu
 䇱	tlqu
 欰	tlqw
@@ -82989,6 +82988,7 @@ encoder:
 衉	tltk
 自轻自贱	tltm
 利国利民	tltn
+粵	tltn
 血管	tltp
 箘	tltu
 稛	tlty
@@ -83300,7 +83300,6 @@ encoder:
 身躯	tmtm
 躬身	tmtm
 奥秘	tmtn
-粵	tmtn
 身条	tmts
 䘗	tmts
 微笑	tmtt
@@ -86071,7 +86070,6 @@ encoder:
 入眼	tyhv
 汆	tyi
 入	tyi
-乀	tyi
 入港	tyia
 稿源	tyid
 自讨没趣	tyif
@@ -86089,6 +86087,7 @@ encoder:
 入时	tyjf
 往里	tyjf
 㒲	tyjf
+䈞	tyjf
 自变量	tyjg
 穧	tyjg
 䅫	tyji
@@ -86100,7 +86099,6 @@ encoder:
 䉴	tyke
 入味	tykf
 篇中	tykh
-䈞	tykj
 入口	tykk
 片言只字	tykp
 造谣中伤	tykw
@@ -86553,6 +86551,7 @@ encoder:
 新陈代谢	ubwy
 羊皮纸	ubxq
 疲弱	ubxu
+㽺	ubyi
 闻讯	ubyn
 朔州	ubyt
 普及率	ubyx
@@ -87949,7 +87948,6 @@ encoder:
 意下如何	ugvw
 羡妒	ugvy
 新一代	ugwa
-㔦	ugwe
 病倒	ugwg
 病例	ugwg
 半途	ugwg
@@ -88003,6 +88001,7 @@ encoder:
 养育	ugyc
 美育	ugyc
 判为	ugye
+㔦	ugye
 誊	ugyf
 判读	ugyf
 癍	ugyg
@@ -88430,6 +88429,7 @@ encoder:
 章则	ujmj
 韶山	ujmm
 意见	ujmq
+䦸	ujmy
 意	ujn
 竟敢	ujnb
 竜	ujnb
@@ -89046,7 +89046,6 @@ encoder:
 㿂	umgt
 凒	umgu
 闓	umgu
-䦸	umgy
 端上	umhh
 端点	umhk
 閴	umi
@@ -89817,6 +89816,7 @@ encoder:
 亲朋	usee
 新月	usee
 新县	useg
+㾴	useg
 尊驾	usek
 新力	usen
 亲爱	usep
@@ -89894,7 +89894,6 @@ encoder:
 闲时	usjf
 尊师	usjg
 凍	usjg
-㾴	usjg
 䍶	usjg
 新昌	usjj
 闲暇	usjn
@@ -90279,7 +90278,6 @@ encoder:
 竧	utmt
 疙	utn
 疼惜	utna
-㽺	utnc
 音乐剧	utnd
 首尾	utne
 决策层	utnf
@@ -91627,6 +91625,7 @@ encoder:
 嬿	vako
 孉	vaky
 媌	valg
+㜴	valh
 媾	vam
 媖	vamd
 媾	vamf
@@ -91907,7 +91906,6 @@ encoder:
 㜗	vcce
 驽	vccg
 驽马	vccg
-㜼	vccg
 駑	vcco
 砮	vcdf
 努	vce
@@ -92208,6 +92206,7 @@ encoder:
 娡	vfny
 刀耕火耨	vfof
 刀耕火种	vfot
+㶳	vfou
 㛘	vfpb
 寻宝	vfpg
 嬄	vfpu
@@ -92339,7 +92338,6 @@ encoder:
 建置	vglf
 建国	vglg
 姉	vgmh
-㜴	vgmh
 㜖	vgmj
 建网	vgmr
 建账	vgmt
@@ -92351,7 +92349,6 @@ encoder:
 娅	vgog
 建业	vgoh
 建库	vgol
-㶳	vgou
 建	vgp
 建	vgpk
 䢖	vgpk
@@ -92365,6 +92362,7 @@ encoder:
 嫣然	vgqd
 建外	vgqh
 好事多磨	vgqo
+煭	vgqo
 㜜	vgqt
 九天揽月	vgre
 建模	vgsa
@@ -92776,6 +92774,7 @@ encoder:
 㓯	vljh
 邋遢	vljn
 姻兄	vlkq
+㜼	vllg
 㜥	vlmy
 媤	vlny
 㜕	vlpy
@@ -95470,6 +95469,7 @@ encoder:
 全码	wgdc
 全套	wgdd
 命大	wgdd
+㒎	wgdd
 便有	wgde
 从现在起	wgdf
 僵硬	wgdg
@@ -97940,7 +97940,6 @@ encoder:
 人生在世	wtda
 几大	wtdd
 八大	wtdd
-㒎	wtdd
 侮辱	wtdf
 人各有志	wtdf
 伤感	wtdg
@@ -99857,7 +99856,6 @@ encoder:
 念及	wyby
 令	wyc
 邻	wycb
-䨇	wycc
 人高马大	wycd
 人亡物在	wycd
 俼	wyce
@@ -100345,6 +100343,7 @@ encoder:
 伉	wyw
 信贷	wywa
 雙	wywc
+䨇	wywc
 依仗	wywd
 仪仗	wywd
 领会	wywf
@@ -100836,6 +100835,7 @@ encoder:
 强硬派	xdir
 弼	xdj
 緾	xdjf
+纒	xdjf
 絔	xdjg
 㢶	xdjg
 弼	xdjx
@@ -101409,6 +101409,7 @@ encoder:
 緽	xhmy
 引怪	xhnc
 引导	xhnf
+黽	xhng
 顚	xhnm
 鷆	xhno
 引发	xhnt
@@ -101835,6 +101836,7 @@ encoder:
 细处	xlth
 细微	xltm
 细条	xlts
+辔头	xlud
 细瘦	xlue
 编辑部	xluk
 细瓷	xluq
@@ -101853,6 +101855,7 @@ encoder:
 细纱	xlxi
 縲	xlxi
 轡	xlxk
+辔	xlxk
 细细	xlxl
 细缝	xlxt
 细弱	xlxu
@@ -102012,7 +102015,6 @@ encoder:
 紀	xnn
 纟	xnng
 彑	xnng
-黽	xnng
 毌	xnnh
 费尽心思	xnnl
 费尽心机	xnns
@@ -102117,7 +102119,6 @@ encoder:
 缠紧	xojc
 缠	xojf
 纏	xojf
-纒	xojf
 毕业照	xojv
 缠足	xokh
 继嗣	xokm
@@ -103298,6 +103299,7 @@ encoder:
 丝	xxgf
 缘于	xxgf
 鸶	xxgg
+蠿	xxgj
 丝带	xxgk
 比画	xxgl
 㡭	xxgn
@@ -103783,11 +103785,12 @@ encoder:
 敦劝	ybce
 诹	ybcy
 諏	ybcy
+䜏	ybd
 望子成龙	ybdd
 享有	ybde
+䜏	ybde
 敦厚	ybdj
 诸子百家	ybdp
-䜏	ybdp
 充耳不闻	ybdu
 讔	yben
 享受	ybep
@@ -103864,7 +103867,9 @@ encoder:
 熟	ybvo
 熟女	ybvv
 孰	ybvy
+㐪	ybw
 敦促	ybwk
+㐪	ybwu
 熟人	ybww
 熟化	ybwx
 熟食	ybwy
@@ -106725,6 +106730,10 @@ encoder:
 谄	yqeg
 諂	yqeg
 商贸城	yqfd
+裦	yqge
+褎	yqge
+褏	yqge
+襃	yqge
 高尔夫	yqgg
 高尔夫球	yqgg
 话锋一转	yqgl
@@ -106789,6 +106798,7 @@ encoder:
 诡计	yqyf
 诳语	yqyg
 谵妄	yqyn
+㫄	yqyr
 诤谏	yqys
 诡诈	yqyt
 言多语失	yqyt
@@ -107339,7 +107349,6 @@ encoder:
 诱奸	ytvf
 诿	ytvg
 諉	ytvg
-帰	ytvh
 亦复如是	ytvj
 谢娜	ytvn
 许婚	ytvq
@@ -107838,10 +107847,6 @@ encoder:
 诊脉	ywey
 认栽	ywfa
 识途老马	ywfc
-裦	ywfe
-褎	ywfe
-褏	ywfe
-襃	ywfe
 论坛	ywff
 夜雨	ywfg
 认真	ywfh
