@@ -2,7 +2,7 @@
 id = "wubi98_pinyin"
 name = "五笔98拼音"
 icon_label = "中"
-version = "1.0.0"
+version = "1.0.1"
 author = "群友"
 description = "五笔98+拼音混合输入方案，五笔优先，拼音补充"
 
